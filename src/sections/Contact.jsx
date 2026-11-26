@@ -14,10 +14,16 @@ const initialForm = {
   message: "",
 };
 
+const CONTACT_API_URL = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/api/contact`
+  : "/api/contact";
+
 export default function Contact() {
   const [formData, setFormData] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [feedback, setFeedback] = useState("");
+  const [feedbackType, setFeedbackType] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -33,6 +39,7 @@ export default function Contact() {
     }));
 
     setFeedback("");
+    setFeedbackType("");
   };
 
   const validateForm = () => {
@@ -59,17 +66,64 @@ export default function Contact() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (isSubmitting) {
+      return;
+    }
+
     if (!validateForm()) {
+      setFeedbackType("error");
       setFeedback("Please correct the highlighted fields.");
       return;
     }
 
-    setFeedback(
-      "Your form is valid, but message delivery is not connected yet. Connect a backend or form service before using this form with clients.",
-    );
+    setIsSubmitting(true);
+    setFeedback("");
+    setFeedbackType("");
+
+    try {
+      const response = await fetch(CONTACT_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        if (data.errors && typeof data.errors === "object") {
+          setErrors((current) => ({ ...current, ...data.errors }));
+        }
+        setFeedbackType("error");
+        setFeedback(
+          data.message || "Unable to send your message. Please try again.",
+        );
+        return;
+      }
+
+      setFormData(initialForm);
+      setErrors({});
+      setFeedbackType("success");
+      setFeedback(
+        data.message || "Thank you! Your message has been sent successfully.",
+      );
+    } catch {
+      setFeedbackType("error");
+      setFeedback(
+        "Unable to reach the contact server. Please try again later.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputClass =
@@ -325,7 +379,11 @@ export default function Contact() {
                 <p
                   role="status"
                   aria-live="polite"
-                  className="mt-5 rounded-xl border border-brand-gold/20 bg-brand-bg p-4 text-sm leading-6 text-brand-text"
+                  className={`mt-5 rounded-xl border bg-brand-bg p-4 text-sm leading-6 ${
+                    feedbackType === "error"
+                      ? "border-brand-red/35 text-brand-red"
+                      : "border-brand-gold/20 text-brand-text"
+                  }`}
                 >
                   {feedback}
                 </p>
@@ -333,15 +391,15 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gold px-6 py-4 font-semibold text-brand-bg transition-all duration-200 hover:bg-brand-gold-light focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-surface sm:w-auto"
+                disabled={isSubmitting}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gold px-6 py-4 font-semibold text-brand-bg transition-all duration-200 hover:bg-brand-gold-light focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-surface disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
               >
-                Validate Message
+                {isSubmitting ? "Sending..." : "Send Message"}
                 <Send size={17} aria-hidden="true" />
               </button>
 
               <p className="mt-4 text-xs leading-5 text-brand-muted">
-                Message delivery will work after the contact API or form service
-                is connected.
+                Send your message directly and I will get back to you soon.
               </p>
             </form>
           </RevealOnScroll>

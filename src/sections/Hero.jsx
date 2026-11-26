@@ -35,7 +35,7 @@ export default function Hero() {
           </span>
           <span className="proof-separator">•</span>
           <span>
-            <b>MERN / Appwrite</b> Stack
+            <b>MERN</b> Stack
           </span>
           <span className="proof-separator">•</span>
           <span>
@@ -103,14 +103,14 @@ export default function Hero() {
               <i />
             </div>
 
-            <span>trinetra-core.js</span>
+            <span>aman-jha.js</span>
           </div>
 
           <div className="code">
             <div>
               <span className="blue">const</span> studio ={" "}
               <span className="pink">new</span>{" "}
-              <span className="yellow">TrinetraTech</span>();
+              <span className="yellow">Aman jha</span>();
             </div>
 
             <div>

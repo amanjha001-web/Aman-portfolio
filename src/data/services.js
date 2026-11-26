@@ -2,9 +2,9 @@ export const services = [
   {
     id: "frontend-development",
     number: "01",
-    title: "Frontend Development",
+    title: "Full Stack Development",
     description:
-      "Responsive and interactive interfaces built with React, reusable components, and maintainable code.",
+      "Responsive and interactive interfaces built with React, Node.js, Express.js, MongoDB and modern JavaScript tools.",
     icon: "code",
     features: [
       "React component development",

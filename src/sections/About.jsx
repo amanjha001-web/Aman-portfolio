@@ -107,7 +107,7 @@ export default function About() {
             <div className="flex h-full min-w-0 flex-col gap-6">
               <div className="space-y-4">
                 <p className="text-base leading-8 text-brand-muted sm:text-lg">
-                  I&apos;m a frontend developer working with React and modern
+                  I&apos;m a full stack developer working with React, Node.js, Express.js, MongoDB and modern
                   JavaScript tools. My project work includes responsive landing
                   pages, an informative platform with separate client and admin
                   interfaces, and ShopSphere, a multi-vendor e-commerce

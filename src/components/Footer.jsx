@@ -1,5 +1,5 @@
 import { ArrowUpRight} from "lucide-react";
-import logo from "../assets/logot.png";
+//import logo from "../assets/logot.png";
 import { SITE_CONFIG } from "../utils/constants";
 import Container from "./Container";
 import SocialLinks from "./SocialLinks";
@@ -22,12 +22,12 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <a href="#home" aria-label="Trinetra Tech homepage">
-              <img
+              {/* <img
                 src={logo}
                 alt="Logo"
                 className="h-50 w-50 rounded-lg object-contain animate-logo-glow"
                 loading="lazy"
-              />
+              /> */}
             </a>
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-brand-muted">
@@ -83,18 +83,19 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="text-brand-muted">
-            © {year} {SITE_CONFIG.brand}. All rights reserved.
+            © {year} Aman Jha. All rights reserved.
           </p>
 
           <p className="inline-flex items-center gap-1.5 text-brand-muted">
-            Crafted with {SITE_CONFIG.brand} by{" "}
+            {/* Crafted with {SITE_CONFIG.brand} by{" "} */}
+            crafted with <span className="text-brand-gold">❤</span> by{" "}
             <a
               href={SITE_CONFIG.github}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-brand-text transition-colors hover:text-brand-gold"
             >
-              Aman
+              Aman Jha
             </a>
           </p>
         </div>

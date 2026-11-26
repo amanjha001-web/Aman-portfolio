@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {  Menu } from "lucide-react";
-import logo from "../assets/logot.png";
+// import logo from "../assets/logot.png";
 import MobileMenu from "./MobileMenu";
 import Button from "./Button";
 
@@ -71,15 +71,15 @@ export default function Navbar() {
             aria-label="Go to homepage"
             className="flex shrink-0 items-center gap-3"
           >
-            <img
+            {/* <img
               src={logo}
               alt="Trinetra Tech logo"
               className="h-10 w-10 rounded-lg object-contain sm:h-11 sm:w-11"
               fetchPriority="high"
-            />
+            /> */}
 
             <span className="font-display text-lg font-bold tracking-tight text-brand-text sm:text-xl">
-              Trinetra<span className="text-brand-gold"> Tech</span>
+              Aman<span className="text-brand-gold"> Jha</span>
             </span>
           </a>
 
